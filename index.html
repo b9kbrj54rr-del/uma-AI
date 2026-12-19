@@ -25,13 +25,13 @@ button{border:0;border-radius:11px;padding:11px 14px;background:var(--gold);colo
 .horse{padding:12px 0;border-bottom:1px solid var(--line)}.horse:last-child{border:0}.horse-top{display:flex;justify-content:space-between;gap:8px;align-items:center}.horse-name{font-weight:750}.score{font-size:22px;font-weight:900;color:var(--gold);font-variant-numeric:tabular-nums}.tag{font-size:10px;padding:4px 7px;border-radius:20px;background:#26364d;color:#d8e2f1}.tag.hot{background:#4a3921;color:#ffdc8c}.bar{height:6px;border-radius:9px;background:#26364d;overflow:hidden;margin:7px 0}.bar i{display:block;height:100%;background:linear-gradient(90deg,#b88a39,#f0d18a)}
 .hidden{display:none!important}.notice{border-left:3px solid var(--gold);padding:9px 11px;background:#2a2a2638;border-radius:7px;font-size:12px;color:#d7dfeb;line-height:1.55}
 table{width:100%;border-collapse:collapse;font-size:12px}td,th{padding:9px 5px;border-bottom:1px solid var(--line);text-align:left}th{color:var(--muted);font-weight:600}
-nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#101827f2;border-top:1px solid #2b3b52;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:6}nav.bottom span{font-size:10px;color:var(--muted);text-align:center}nav.bottom b{display:block;font-size:18px;color:var(--gold);margin-bottom:2px}
+nav.bottom{position:fixed;bottom:0;left:0;right:0;background:#101827f2;border-top:1px solid #2b3b52;padding:9px 12px calc(9px + env(safe-area-inset-bottom));display:flex;justify-content:space-around;z-index:6}nav.bottom button{font-size:10px;color:var(--muted);text-align:center;background:transparent;padding:4px 8px;min-height:44px}nav.bottom b{display:block;font-size:18px;color:var(--gold);margin-bottom:2px}
 footer{font-size:10px;color:#8290a5;text-align:center;padding:20px 4px}
 @media(min-width:650px){.tabs{grid-template-columns:repeat(5,1fr)}}
 </style>
 </head>
 <body>
-<header><div><div class="brand">UMA AI</div><div class="sub">PERSONAL RACING ANALYZER</div></div><span class="tag">BETA 1.0</span></header>
+<header><div><div class="brand">UMA AI</div><div class="sub">PERSONAL RACING ANALYZER</div></div><span class="tag">BETA 1.1</span></header>
 <main>
 <section class="hero">
 <h1>自分専用の競馬分析室</h1>
@@ -54,6 +54,9 @@ footer{font-size:10px;color:#8290a5;text-align:center;padding:20px 4px}
 <section id="page-race">
 <div class="card">
 <h2>レース情報</h2>
+<div class="field"><label for="raceSelector">登録済みレースの切り替え</label><select id="raceSelector"><option value="">新規レース</option></select></div>
+<button class="btn-secondary" id="newRace" type="button">＋ 新規レース</button>
+<div style="height:12px"></div>
 <div class="grid">
 <div class="field"><label>開催区分</label><select id="region"><option>中央競馬</option><option>地方競馬</option></select></div>
 <div class="field"><label>競馬場</label><input id="track" placeholder="例：東京 / 大井"></div>
@@ -122,16 +125,16 @@ footer{font-size:10px;color:#8290a5;text-align:center;padding:20px 4px}
 </section>
 
 <section id="page-backup" class="hidden">
-<div class="card"><h2>データのバックアップ</h2><p class="small">登録したデータはこのブラウザ内に保存されます。Safariの履歴・Webサイトデータを消去すると失われる場合があります。定期的にバックアップしてください。</p><div class="actions"><button id="exportData">JSONで保存</button><button class="btn-secondary" id="exportCsv">馬データCSV</button></div><div class="field" style="margin-top:14px"><label>バックアップJSONを復元</label><input type="file" id="importFile" accept=".json,application/json"></div><p class="small">端末変更時やブラウザ変更時は、JSONバックアップを使って移行できます。</p></div>
-<div class="card"><h2>アプリについて</h2><p class="small">UMA AI ベータ版 v1.0。無料の試作版です。現時点ではレース・馬・変化点・予想・着順の手入力に対応。公式データ連携、外部AI、実証済み予測モデルは未実装です。</p><button class="btn-danger" id="clearData">すべてのデータを削除</button></div>
+<div class="card"><h2>データのバックアップ</h2><p class="small">登録したデータはこのブラウザ内に保存されます。Safariの履歴・Webサイトデータを消去すると失われる場合があります。定期的にバックアップしてください。</p><div class="actions"><button id="exportData">JSONで保存</button><button class="btn-secondary" id="exportCsv">馬データCSV</button></div><div class="field" style="margin-top:14px"><label>バックアップJSONを復元</label><input type="file" id="importFile" accept=".json,application/json"></div><p class="small">iPhoneとiPadの間でも、JSONをiCloud Driveなどに保存し、もう一方で復元できます。復元は現在のデータを置き換えます。自動同期ではありません。</p></div>
+<div class="card"><h2>アプリについて</h2><p class="small">UMA AI ベータ版 v1.1。無料の試作版です。現時点ではレース・馬・変化点・予想・着順の手入力に対応。公式データ連携、外部AI、実証済み予測モデルは未実装です。</p><button class="btn-danger" id="clearData">すべてのデータを削除</button></div>
 </section>
-<footer>UMA AI BETA 1.0 · 予想は参考情報です。馬券購入は無理のない範囲で。</footer>
+<footer>UMA AI BETA 1.1 · 予想は参考情報です。馬券購入は無理のない範囲で。</footer>
 </main>
-<nav class="bottom"><span><b>⌂</b>レース</span><span><b>◈</b>AI分析</span><span><b>☆</b>予想記録</span><span><b>▤</b>結果</span><span><b>⚙</b>管理</span></nav>
+<nav class="bottom" aria-label="画面切り替え"><button data-nav="race"><b>⌂</b>レース</button><button data-nav="analysis"><b>◈</b>AI分析</button><button data-nav="records"><b>☆</b>予想記録</button><button data-nav="results"><b>▤</b>結果</button><button data-nav="backup"><b>⚙</b>管理</button></nav>
 <script>
 const KEY='uma-ai-v1-data';
 let db=load();
-let activeRaceId=db.activeRaceId||null;
+let activeRaceId=db.races.some(r=>r.id===db.activeRaceId)?db.activeRaceId:null;
 function load(){try{return JSON.parse(localStorage.getItem(KEY))||{races:[],horses:[],picks:[],results:[]}}catch(e){return {races:[],horses:[],picks:[],results:[]}}}
 function save(){db.activeRaceId=activeRaceId;localStorage.setItem(KEY,JSON.stringify(db));render()}
 function id(){return Date.now().toString(36)+Math.random().toString(36).slice(2,7)}
@@ -141,8 +144,15 @@ function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&l
 function currentRace(){return db.races.find(r=>r.id===activeRaceId)||null}
 function currentHorses(){return db.horses.filter(h=>h.raceId===activeRaceId)}
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.tab)));
-function showTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['race','analysis','records','results','backup'].forEach(x=>document.getElementById('page-'+x).classList.toggle('hidden',x!==t));if(t==='analysis')renderAnalysis()}
-document.getElementById('raceSelector').onchange=e=>{activeRaceId=e.target.value||null;save()};\ndocument.getElementById('saveRace').onclick=()=>{
+document.querySelectorAll('[data-nav]').forEach(b=>b.addEventListener('click',()=>showTab(b.dataset.nav)));
+function showTab(t){document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('active',b.dataset.tab===t));['race','analysis','records','results','backup'].forEach(x=>document.getElementById('page-'+x).classList.toggle('hidden',x!==t));if(t==='analysis')renderAnalysis();window.scrollTo(0,0)}
+function fillRaceForm(r){
+ const fields={region:r?.region||'中央競馬',track:r?.track||'',raceDate:r?.date||'',raceNo:r?.no||'',surface:r?.surface||'芝',distance:r?.distance||'',raceName:r?.name||''};
+ for(const [k,v] of Object.entries(fields))document.getElementById(k).value=v;
+}
+document.getElementById('raceSelector').onchange=e=>{activeRaceId=e.target.value||null;fillRaceForm(currentRace());save()};
+document.getElementById('newRace').onclick=()=>{activeRaceId=null;fillRaceForm(null);save()};
+document.getElementById('saveRace').onclick=()=>{
  const r={id:activeRaceId||id(),region:val('region'),track:val('track').trim(),date:val('raceDate'),no:val('raceNo').trim(),surface:val('surface'),distance:num(val('distance')),name:val('raceName').trim()};
  if(!r.track||!r.no){alert('競馬場とレース番号を入力してください');return}
  const i=db.races.findIndex(x=>x.id===r.id);if(i>=0)db.races[i]=r;else db.races.push(r);activeRaceId=r.id;save();alert('レースを保存しました');
@@ -176,6 +186,9 @@ function score(h,r){
 }
 function render(){
  const r=currentRace(),hs=currentHorses();
+ const selector=document.getElementById('raceSelector');
+ selector.innerHTML='<option value="">新規レース</option>'+db.races.map(x=>`<option value="${esc(x.id)}">${esc([x.date,x.track,x.no,x.name].filter(Boolean).join(' '))}</option>`).join('');
+ selector.value=r?.id||'';
  document.getElementById('raceCount').textContent=db.races.length;
  document.getElementById('horseCount').textContent=db.horses.length;
  document.getElementById('pickCount').textContent=db.picks.length;
@@ -201,9 +214,9 @@ document.getElementById('saveResult').onclick=()=>{const hid=val('resultHorse'),
 document.getElementById('exportData').onclick=()=>download('uma-ai-backup.json',JSON.stringify(db,null,2),'application/json');
 document.getElementById('exportCsv').onclick=()=>{let rows=[['競馬場','レース番号','馬番','馬名','騎手','人気','オッズ','前走馬場','間隔','休養明け','変更点','能力','近走','コース','展開'],...db.horses.map(h=>{let r=db.races.find(x=>x.id===h.raceId)||{};return [r.track,r.no,h.no,h.name,h.jockey,h.pop,h.odds,h.prevSurface,h.interval,h.layoff,h.changes.join('|'),h.ability,h.recent,h.course,h.pace]})];download('uma-ai-horses.csv','\ufeff'+rows.map(r=>r.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\n'),'text/csv')};
 function download(name,content,type){const a=document.createElement('a'),u=URL.createObjectURL(new Blob([content],{type}));a.href=u;a.download=name;a.click();URL.revokeObjectURL(u)}
-document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.races||!d.horses||!d.picks||!d.results)throw Error();if(confirm('現在のデータをバックアップ内容で置き換えますか？')){db=d;activeRaceId=db.races.at(-1)?.id||null;save();alert('復元しました')}}catch(err){alert('バックアップファイルを読み込めませんでした')}e.target.value=''};
-document.getElementById('clearData').onclick=()=>{if(confirm('すべての登録データを削除します。この操作は元に戻せません。')){db={races:[],horses:[],picks:[],results:[]};activeRaceId=null;save()}};
+document.getElementById('importFile').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const d=JSON.parse(await f.text());if(!d.races||!d.horses||!d.picks||!d.results)throw Error();if(confirm('現在のデータをバックアップ内容で置き換えますか？')){db=d;activeRaceId=db.races.some(r=>r.id===d.activeRaceId)?d.activeRaceId:db.races.at(-1)?.id||null;fillRaceForm(currentRace());save();alert('復元しました')}}catch(err){alert('バックアップファイルを読み込めませんでした')}e.target.value=''};
+document.getElementById('clearData').onclick=()=>{if(confirm('すべての登録データを削除します。この操作は元に戻せません。')){db={races:[],horses:[],picks:[],results:[]};activeRaceId=null;fillRaceForm(null);save()}};
 if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
-render();
+fillRaceForm(currentRace());render();
 </script>
 </body></html>
